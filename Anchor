@@ -1,0 +1,23 @@
+local part = script.Parent
+local click = part:FindFirstChild("ClickDetector")
+local sound = part:FindFirstChild("Switch Portable Plastic Radio Tape Player 6 (SFX)")
+
+local red = BrickColor.new("Bright red")
+local green = BrickColor.new("Bright green")
+
+click.MouseClick:Connect(function(player)
+    if part.BrickColor == red then
+        part.BrickColor = green
+        part.Anchored = true
+    else
+        part.BrickColor = red
+        part.Anchored = false
+    end
+
+    if sound then
+        sound:Play()
+        task.wait(0.7)
+        sound:Stop()
+    end
+end)
+
